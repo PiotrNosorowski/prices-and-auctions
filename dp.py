@@ -32,7 +32,7 @@ def monopoly_pair(table):
             if pair_sum == best_pair_sum:
                 best_pair = (i,j)
         
-    return best_pair         # returns one tuple
+    return best_pair         # returns a tuple
                              
 
 
