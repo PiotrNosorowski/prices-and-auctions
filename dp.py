@@ -35,7 +35,6 @@ def monopoly_pair(table):
     return best_pair         # returns a tuple
                              
 
-
 if __name__ == "__main__":
     market = BertrandMarket(prices=[1, 2, 3], cost=0, market_size=1)
     table = market.profit_table()

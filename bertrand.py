@@ -25,7 +25,7 @@ class BertrandMarket:
         profit_a = self.profit(price_a, price_b)
         profit_b = self.profit(price_b, price_a)
 
-        print(profit_a, profit_b)
+        return profit_a, profit_b
 
     def profit_table(self):      # mine vs rival's price
         profit_all = []
