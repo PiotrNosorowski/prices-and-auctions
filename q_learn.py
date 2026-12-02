@@ -23,10 +23,19 @@ class Qlearner:
 
             # or simpler (without condition): return self.rand_num_gen.choice(best_scores_idx)
 
+    # asynchronous, only one score updated
     def update(self, action, reward):
         self.counts[action] += 1
         learning_rate = 1 / self.counts[action]
         self.q[action] = self.q[action] + learning_rate * (reward - self.q[action])
         self.epsilon = self.epsilon * self.epsilon_decay
+
+    # synchronous, all scores updated at once
+    def update_all(self, rewards):
+        self.counts += 1
+        learning_rate = 1 / self.counts
+        self.q = self.q + learning_rate * (rewards - self.q)
+        self.epsilon = self.epsilon * self.epsilon_decay
+        
 
 
