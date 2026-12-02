@@ -1,5 +1,7 @@
 from bertrand import BertrandMarket
 from q_learn import Qlearner
+import numpy as np
+from collections import Counter
 
 
 def play_round(market, agent_a, agent_b, mode="async"):
@@ -49,18 +51,25 @@ def train(market, agent_a, agent_b, n_rounds, mode="async"):
     return history             # returns a list of indices
 
 
+def run_sessions(market, n_seeds, n_rounds, mode="async"):
+    results = []
+
+    for s in range(n_seeds):
+        agent_a = Qlearner(n_actions=len(market.prices), seed=2*s)
+        agent_b = Qlearner(n_actions=len(market.prices), seed=2*s+1)   # must be a different seed
+        train(market, agent_a, agent_b, n_rounds, mode)
+        a_high_idx, b_high_idx = np.argmax(agent_a.q), np.argmax(agent_b.q)
+        ab_highs = (a_high_idx, b_high_idx)
+        results.append(ab_highs)
+
+    return results
+
 
 if __name__ == "__main__":
     market = BertrandMarket(prices=[1, 2, 3], cost=0, market_size=1)
-    agent_a = Qlearner(n_actions=3, seed=1)
-    agent_b = Qlearner(n_actions=3, seed=2)
-    history = train(market, agent_a, agent_b, 10000, mode="async")
-    print(agent_a.q, agent_b.q, history[-10:])          # print score tables and 10 last history events
-
-    agent_a = Qlearner(n_actions=3, seed=1)
-    agent_b = Qlearner(n_actions=3, seed=2)
-    history = train(market, agent_a, agent_b, 10000, mode="sync")
-    print(agent_a.q, agent_b.q, history[-10:])          # print score tables and 10 last history events
     
+    for mode in ["async", "sync"]:
+        results = run_sessions(market, n_seeds=10, n_rounds=10000, mode=mode)
+        print(mode, Counter(results))
 
           
